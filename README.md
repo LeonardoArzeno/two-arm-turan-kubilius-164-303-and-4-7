@@ -3,7 +3,8 @@
 **Author:** Leonardo Arzeno ([ORCID 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
 **Date:** December 25, 2026 (`v1.0.0`)  
 **MSC 2020:** `Primary 11N37, 11K65; Secondary 11L05, 11F72, 15B52`  
-**Repository:** https://github.com/LeonardoArzeno/two-arm-turan-kubilius-164-303-and-4-7
+**Repository:** https://github.com/LeonardoArzeno/two-arm-turan-kubilius-164-303-and-4-7  
+**Zenodo DOI:** [10.5281/zenodo.25643579](https://doi.org/10.5281/zenodo.25643579) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643579.svg)](https://doi.org/10.5281/zenodo.25643579)
 
 ## Overview
 
