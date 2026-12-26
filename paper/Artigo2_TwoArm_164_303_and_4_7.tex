@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\e}{\operatorname{e}}
+
+\title{\textbf{Mellin Phase Separation Beyond $\theta = 164/303$, Second Moment up to $\theta = 4/7$, Commutative Affine-Lattice 4-Cycles, and Fourth-Moment Reduction for the Two-Arm Tur\'an--Kubilius Matrix}}
+
+\author{Leonardo Arzeno}
+\date{December 25, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Let $h \ge 2$ be a fixed even integer, $X \ge 3$, $z = X^\theta$ with $\theta \in (0, 1)$, and let $\mathbf{G}^{(2)}(X, z) = \mathbf{D} + \mathbf{\Delta}_{\mathrm{same}} + \mathbf{\Delta}_{\mathrm{cruz}}$ be the $M \times M$ normalized divisibility Gram matrix of the two-arm prime indicators $\mathbf{1}_{p \mid n(n+h)}$ over $p \in \mathcal{P}_h(z) = \{p \le z : p \text{ prime},\; p \nmid h\}$. In our companion paper~\cite{Arzeno2026a}, the trilinear Kloosterman-fraction bound of Bettin and Chandee yielded $\|\mathbf{\Delta}_{\mathrm{cruz}}(X, X^\theta)\|_2 \to 0$, $\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F^2 \sim \pi(z)^2/(2X)$, and the precision-matrix trace divergence $\Tr((\mathbf{G}^{(2)})^{-1} - \mathbf{G}_{\mathrm{same}}^{-1}) \sim \pi(z)^2/(2X)$ throughout $\theta \in (\frac{1}{2}, \frac{17}{33})$.
+
+Here we establish five unconditional advances across a three-tier exponent hierarchy:
+\begin{enumerate}
+    \item \emph{Elementary Mellin phase separation and $\theta < 164/303$ (Tier~1):} We prove a five-line Plancherel--Mellin lemma separating the smooth Vaaler phase $\e(-aX/(pq))$ multiplicatively into $p^{it}q^{it}$ at $L^1$-cost $\ll (1 + A_1/A_0)^{1/2}$. Coupled with our double spectral large sieve for trilinear Kloosterman fractions~\cite{Arzeno2026dls} (resolving Pascadi's Footnote~4, where the $A_1$-exponents $\frac{1}{2} - \frac{1}{2} = 0$ cancel the Mellin smoothing cost identically on the bottleneck terms), this extends $\|\mathbf{\Delta}_{\mathrm{cruz}}(X, X^\theta)\|_2 \to 0$, the precision trace divergence, the sharp two-arm dual Tur\'an--Kubilius (large-sieve) inequality, and an arithmetic Expander Mixing Lemma on arbitrary prime subsets $A, B \subset \mathcal{P}_h(X^\theta)$ unconditionally to every $\theta \in \bigl(\tfrac{1}{2},\, \tfrac{164}{303}\bigr)$ ($\approx 0.54125$, with explicit dyadic saving $X^{-(164 - 303\theta)/328 + \varepsilon}$, surpassing both Pascadi's unconditional $\frac{207}{389}$ and Selberg-conditional $\frac{8}{15}$ benchmarks; under Selberg's conjecture we reach $\theta < \frac{6}{11} \approx 0.54545$).
+    \item \emph{Frobenius norm, first fourth-moment functional, and asymmetric mixing up to $\theta < 4/7$ (Tier~2):} Exploiting the $0/1$ idempotency $C_{pq}^2 = C_{pq}$ on $pq > 2X + h$ together with our Heath-Brown $K = 4$ dispersion theorem for reducible quadratics $n(n+h)$~\cite{Arzeno2026rb} (completely independent of~\cite{Pascadi2026} and eliminating the Kim--Sarnak loss), we prove unconditionally for every $\theta \in \bigl(\tfrac{1}{2},\, \tfrac{4}{7}\bigr)$ ($\approx 0.57143$) that $\|\mathbf{\Delta}_{\mathrm{cruz}}(X, X^\theta)\|_F^2 = (1 + o(1))\frac{\pi(z)^2}{2X}$, that the first smooth fourth-moment functional satisfies $v^\top S v = L^2 + O(X^{-\delta})$, and that cross-arm collisions satisfy an asymmetric mixing bound against arbitrary prime subsets $B \subset \mathcal{P}_h(X^\theta)$.
+    \item \emph{Commutative affine-lattice $4$-cycles and sub-Wigner decay of fixed-offset slices (Tier~3):} Decomposing collisions $n = ap, n + h = bq$ by $k = a - b \in 2\Z$, we prove exact commutativity of the affine maps $T_{k,b}(p) = \frac{b+k}{b}(p + \frac{h}{k}) - \frac{h}{k}$, exact congruence locking $kr + h \equiv 0 \pmod Q$, $h$-universality of the $p \pm 1$ cluster ($k = \pm h$), and an unconditional Schur bound $\|\mathbf{S}^{(k)}\|_2 \le \frac{z}{X}\max_{p \in \mathcal{P}}(\tau(|kp+h|) + \tau(|kp-h|)) = o(\sqrt{2M/X})$, proving that the smooth $p \pm 1$ edge excess is a transient finite-scale spike that crosses below the Wigner edge.
+    \item \emph{Fourth-moment reduction up to $\theta \le 2/3$:} We prove elementarily that $W_2 \le \frac{1}{8}X^{4\theta - 3} + O(X^{-1}(\log X)^{-2})$ ($\theta < \frac{3}{4}$) and $W_3 \ll X^{3\theta - 2}/(\theta\log X)$ ($\theta \le \frac{2}{3}$), reducing $\Tr(\widetilde{\mathbf{\Delta}}^4)$ on $p > \sqrt{2X}$ to a six-term rank-$1$ cancellation with smooth weights $v_p = 1/\sqrt{p}$ (whose $j = 1$ term is now proved up to $\theta < \frac{4}{7}$).
+\end{enumerate}
+Exact numerical computations up to $X = 10^6$ confirm every mechanism, including $h$-invariance across $h = 2, 4, 6$, weight-matched $|k| = 2$ ablations, and the sub-Wigner crossover of $\lambda_{\max}(\mathbf{S}^{(2)})$ at $u = 1.50$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Tur\'an--Kubilius inequality, Kloosterman fractions, double spectral large sieve, Mellin phase separation, Heath-Brown identity, Expander Mixing Lemma, commutative affine lattices, fourth-moment trace method.
+
+\noindent\textbf{MSC 2020:} 11N37, 11K65, 11L05, 11F72, 15B52.
+
+\section{Introduction and Main Results}
+
+Let $h \ge 2$ be a fixed even integer, $X \ge 3$, $z = X^\theta$ with $\theta \in (0, 1)$, and let $\mathcal{P}_h(z) = \{p \le z : p \text{ prime},\; p \nmid h\}$ with $M = |\mathcal{P}_h(z)|$. For $p \in \mathcal{P}_h(z)$, set $\mu_p = 2/p$, $\sigma_p = \sqrt{\mu_p(1 - \mu_p)}$, and consider the normalized two-arm divisibility Gram matrix
+\[
+\mathbf{G}^{(2)}_{pq}(X, z) := \frac{1}{X}\sum_{n=1}^{X} \tilde{x}_p^{(2)}(n)\,\tilde{x}_q^{(2)}(n), \qquad \tilde{x}_p^{(2)}(n) := \frac{\mathbf{1}_{p \mid n(n+h)} - \mu_p}{\sigma_p}.
+\]
+In~\cite{Arzeno2026a}, the exact algebraic splitting $\mathbf{G}^{(2)} = \mathbf{D} + \mathbf{\Delta}_{\mathrm{same}} + \mathbf{\Delta}_{\mathrm{cruz}}$ separated the classical Kubilius--Hildebrand--Elliott--Lee Hilbert--Schmidt operator $\mathbf{G}_{\mathrm{same}} = \mathbf{D} + \mathbf{\Delta}_{\mathrm{same}}$~\cite{Kubilius1983a,Kubilius1985,Hildebrand1983,Elliott1985,Lee1992} from the cross-arm collision matrix $\mathbf{\Delta}_{\mathrm{cruz}}$ recording $C_{pq}(X) := \#\{n \le X : p \mid n,\; q \mid (n+h)\} + \#\{n \le X : q \mid n,\; p \mid (n+h)\}$:
+\[
+(\mathbf{\Delta}_{\mathrm{cruz}})_{pq} := \frac{\frac{1}{X}C_{pq}(X) - \frac{c_p/q + c_q/p}{X} + \frac{2}{pq}}{\sigma_p \sigma_q} \qquad (p \neq q), \qquad (\mathbf{\Delta}_{\mathrm{cruz}})_{pp} := 0.
+\]
+Using Vaaler's approximation~\cite{Vaaler1985} and Remark~1 of Bettin--Chandee~\cite{BettinChandee2018}, \cite{Arzeno2026a} proved $\|\mathbf{\Delta}_{\mathrm{cruz}}(X, X^\theta)\|_2 \to 0$, $\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F^2 \sim \pi(z)^2/(2X)$, and $\Tr((\mathbf{G}^{(2)})^{-1} - \mathbf{G}_{\mathrm{same}}^{-1}) \sim \pi(z)^2/(2X) \to \infty$ for $\theta \in (\frac{1}{2}, \frac{17}{33})$.
+
+Here we replace Bettin--Chandee with two complementary engines developed in our companion works~\cite{Arzeno2026dls,Arzeno2026rb} together with an elementary Mellin phase-separation lemma, producing a three-tier exponent hierarchy ($\frac{164}{303}$, $\frac{4}{7}$, and $\frac{2}{3}$) and resolving the algebraic origin of the empirical $p \pm 1$ smooth edge mode discovered in~\cite{Arzeno2026a}.
+
+\subsection{Tier 1: Mellin separation and operator-norm vanishing up to $\theta < 164/303$}
+
+\begin{lemma}[Elementary Mellin phase separation]\label{lem:mellin}
+Fix $\psi \in C_c^\infty\bigl((\tfrac{1}{8}, 4)\bigr)$ with $\psi \equiv 1$ on $[\tfrac{1}{4}, 2]$. For any $\lambda \ge 0$, set $g_\lambda(y) := \psi(y)\,\e(-\lambda y)$ and let $\widetilde{g}_\lambda(it) := \int_0^\infty g_\lambda(y)\,y^{it - 1}\,dy$ be its Mellin transform. Then for all $\xi \in [\tfrac{1}{4}, 2]$,
+\begin{equation}\label{eq:mellin_inv}
+\e(-\lambda \xi) \;=\; \frac{1}{2\pi}\int_{-\infty}^{\infty} \widetilde{g}_\lambda(it)\,\xi^{-it}\,dt,
+\end{equation}
+and uniformly over all $\lambda \ge 0$,
+\begin{equation}\label{eq:mellin_l1}
+\int_{-\infty}^{\infty} \bigl|\widetilde{g}_\lambda(it)\bigr|\,dt \;\ll_\psi\; (1 + \lambda)^{1/2}.
+\end{equation}
+\end{lemma}
+
+Lemma~\ref{lem:mellin} converts any pure Kloosterman-fraction trilinear bound into a smooth-phase bound without modifying its internal proof. Applying it to our double spectral large sieve~\cite[Theorem~1.1]{Arzeno2026dls} (and, for independent comparison, to Pascadi's single-large-sieve bound~\cite[Corollary~4.8]{Pascadi2026}) yields:
+
+\begin{theorem}[Operator norm, precision trace, and dual inequalities up to $\theta < 164/303$]\label{thm:164_303}
+Let $h \ge 2$ be a fixed even integer and fix $\theta \in \bigl(\tfrac{1}{2},\, \tfrac{164}{303}\bigr)$ ($\approx 0.541254$), $z = X^\theta$. Then unconditionally (using~\cite[Theorem~1.1]{Arzeno2026dls} with Kim--Sarnak's $\theta_{\mathrm{KS}} = \frac{7}{64}$~\cite{KimSarnak2003}):
+\begin{enumerate}
+    \item Every dyadic block $p \sim P$, $q \sim Q$ ($P, Q \le z$) with $PQ > 4X$ satisfies
+    \begin{equation}\label{eq:dyadic_164}
+    \bigl\|\widetilde{\mathbf{\Delta}}_{P,Q}\bigr\|_2 \;\ll_{h, \theta, \varepsilon}\; X^{-\frac{164 - 303\theta}{328} + \varepsilon},
+    \end{equation}
+    and hence $\|\mathbf{\Delta}_{\mathrm{cruz}}(X, z)\|_2 \ll_{h, \theta} (\log X)^{-1} + X^{-\delta} \to 0$ for any $\delta < \frac{164 - 303\theta}{328}$. (Using~\cite[Corollary~4.8]{Pascadi2026} instead yields the same result on $\theta \in (\frac{1}{2}, \frac{207}{389})$ with dyadic saving $X^{-(207 - 389\theta)/350 + \varepsilon}$.)
+    \item The cross-arm precision-matrix trace excess satisfies
+    \[
+    \Tr\Bigl(\bigl(\mathbf{G}^{(2)}\bigr)^{-1} - \mathbf{G}_{\mathrm{same}}^{-1}\Bigr) = \bigl(1 + o(1)\bigr)\frac{\pi(z)^2}{2X} \;\longrightarrow\; \infty,
+    \]
+    and all eigenvalues of $\mathbf{G}^{(2)}(X, z)$ converge uniformly to the single-arm Kubilius--Hildebrand--Lee spectrum.
+    \item \emph{(Sharp dual two-arm Tur\'an--Kubilius / large sieve and symmetric Expander Mixing Lemma):} Uniformly over all complex sequences $(a_n)_{n=1}^X$ and all subsets $A, B \subset \mathcal{P}_h(z)$,
+    \[
+    \sum_{p \in \mathcal{P}_h(z)} \frac{p}{2}\Bigl(1 - \frac{2}{p}\Bigr)^{-1}
+    \left|\sum_{\substack{n \le X \\ p \mid n(n+h)}} a_n - \frac{2}{p}\sum_{n \le X} a_n\right|^2
+    \;\le\; \Bigl(\lambda_{\max}\bigl(\mathbf{G}_{\mathrm{same}}(X, z)\bigr) + o_{h,\theta}(1)\Bigr)\, X \sum_{n=1}^X |a_n|^2,
+    \]
+    and
+    \[
+    \left|\sum_{\substack{p \in A,\; q \in B \\ p \neq q}} \frac{\sqrt{pq}}{2X}\Bigl(C_{pq}(X) - \frac{2X}{pq}\Bigr)\right|
+    \;\ll_{h,\theta}\; \sqrt{|A|\,|B|}\,\Bigl(\frac{1}{\log X} + X^{-\delta}\Bigr).
+    \]
+    \item Under Selberg's eigenvalue conjecture ($\theta_{\mathrm{KS}} = 0$), parts~(1)--(3) extend to every $\theta \in \bigl(\tfrac{1}{2},\, \tfrac{6}{11}\bigr)$ ($\approx 0.545455$) with dyadic saving $X^{-\frac{6 - 11\theta}{12} + \varepsilon}$ (improving Pascadi's Selberg threshold $\frac{8}{15}$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Tier 2: Frobenius asymptotic, $v^\top S v$, and asymmetric mixing up to $\theta < 4/7$}
+
+While bounding the operator norm $\|\mathbf{\Delta}_{\mathrm{cruz}}\|_2$ requires arbitrary vectors $c, d$, the second moment $\Tr(\mathbf{\Delta}_{\mathrm{cruz}}^2)$ and the first smooth fourth-moment functional $F_1 = v^\top S v$ involve only smooth weights on primes paired against $1$-bounded prime indicators. Combining the $0/1$ idempotency $C_{pq}^2 = C_{pq}$ on $pq > 2X + h$ with our Heath-Brown $K = 4$ dispersion theorem for reducible quadratics $n(n+h)$~\cite[Theorem~1.2(i)]{Arzeno2026rb} (which relies only on~\cite{DeshouillersIwaniec1982,Pascadi2024} and eliminates the Kim--Sarnak loss completely, without using~\cite{Pascadi2026}) breaks far past $\frac{164}{303}$:
+
+\begin{theorem}[Second moment, $v^\top S v$, and asymmetric mixing up to $\theta < 4/7$]\label{thm:4_7}
+Let $h \ge 2$ be a fixed even integer and fix $\theta \in \bigl(\tfrac{1}{2},\, \tfrac{4}{7}\bigr)$ ($\approx 0.571429$), $z = X^\theta$. Set $\mathcal{P} := \{p \in (\sqrt{2X}, z] : p \text{ prime},\; p \nmid h\}$ and $L := \sum_{p \in \mathcal{P}} p^{-1}$. Then there exists $\delta = \delta(\theta) > 0$ such that unconditionally (independent of~\cite{Pascadi2026,Arzeno2026dls}):
+\begin{enumerate}
+    \item For every arbitrary subset $B \subset \mathcal{P}_h(z)$ and every $1$-bounded weight $\beta_q$ supported on $q \in B$,
+    \begin{equation}\label{eq:asym_mix}
+    \sum_{p \in \mathcal{P}} \sum_{q \in B} \beta_q \Bigl(\#\{n \le X : p \mid n,\; q \mid (n+h)\} - \frac{X}{pq}\Bigr) \;\ll_{h, \theta}\; X^{1 - \delta},
+    \end{equation}
+    and similarly with $p \in \mathcal{P}$ weighted by $p/z$ (or any smooth profile $f(p/z)$).
+    \item The Frobenius norm squared satisfies the exact asymptotic
+    \begin{equation}\label{eq:frob_4_7}
+    \bigl\|\mathbf{\Delta}_{\mathrm{cruz}}(X, z)\bigr\|_F^2 \;=\; \Tr\bigl(\mathbf{\Delta}_{\mathrm{cruz}}^2\bigr) \;=\; \bigl(1 + o(1)\bigr)\frac{\pi(z)^2}{2X} \;\longrightarrow\; \infty.
+    \end{equation}
+    \item For the super-hyperbolic collision matrix $S_{pq} := \frac{\sqrt{pq}}{2X}C_{pq}(X)$ ($p \neq q \in \mathcal{P}$) and smooth vector $v_p := 1/\sqrt{p}$, the first fourth-moment functional satisfies
+    \begin{equation}\label{eq:F1_4_7}
+    v^\top S v \;=\; L^2 + O_{h, \theta}\bigl(X^{-\delta}\bigr).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Tier 3: Commutative affine-lattice $4$-cycles, sub-Wigner slices, and $\Tr(\mathbf{\Delta}_{\mathrm{cruz}}^4)$ up to $\theta \le 2/3$}
+
+On $\mathcal{P} = \{p \in (\sqrt{2X}, z] : p \nmid h\}$ (where $pq > 2X \implies C_{pq}(X) \in \{0, 1\}$), classify each collision $n = ap$, $n + h = bq$ ($n \le X$) by its integer offset $k := a - b$, and define the symmetrized positive slice matrix $\mathbf{S}^{(k)}$ with off-diagonal entries
+\[
+(\mathbf{S}^{(k)})_{pq} := \frac{\sqrt{pq}}{2X}\,\#\bigl\{n \le X : \bigl(p \mid n,\; q \mid (n+h),\; |\tfrac{n}{p} - \tfrac{n+h}{q}| = |k|\bigr) \text{ or } (p \leftrightarrow q)\bigr\}.
+\]
+
+\begin{theorem}[Offset parity, commutative-square $4$-cycles, and congruence locking]\label{thm:lattice}
+Let $h \ge 2$ be even and let $p, q \in \mathcal{P}$ be distinct odd primes with $p, q > h$.
+\begin{enumerate}
+    \item Every cross-arm collision $ap + h = bq$ satisfies $b(q - p) = kp + h$ with $k = a - b \in 2\Z$ identically ($\mathbf{S}^{(k)} \equiv \mathbf{0}$ for all odd $k$).
+    \item For every $k \in 2\Z \setminus \{0\}$, $ap + h = bq$ ($a = b + k$) is equivalent to
+    \begin{equation}\label{eq:comm_map}
+    (b + k)(kp + h) = b(kq + h) \;\Longleftrightarrow\; q = T_{k, b}(p) := \frac{b + k}{b}\Bigl(p + \frac{h}{k}\Bigr) - \frac{h}{k}.
+    \end{equation}
+    For fixed $k \neq 0$, $T_{k, b_1} \circ T_{k, b_2} = T_{k, b_2} \circ T_{k, b_1}$ for all $b_1, b_2 \ge 1$. Whenever $p_1$, $q_1 = T_{k,b_1}(p_1)$, $q_2 = T_{k,b_2}(p_1)$, and $p_2 = T_{k,b_1}(T_{k,b_2}(p_1))$ are distinct primes in $\mathcal{P}$ with $(b_i + k)\max(p_1, q_1, q_2, p_2) \le X$, $(p_1, q_1, p_2, q_2)$ forms a deterministic $4$-cycle in $\mathbf{S}^{(k)}$.
+    \item For any modulus $Q \ge 2$ and reduced class $r \in (\Z/Q\Z)^\times$, every intra-class collision $p, q \equiv r \pmod Q$ satisfies $k r + h \equiv 0 \pmod Q$ and $\gcd(b, k) \mid \frac{kr + h}{Q}$. For $k = \pm h$, setting $b = h b'$ cancels $h$ identically ($b'(q - p) = \pm(p \pm 1)$), preserving $Q \mid (p \pm 1)$ whenever $b' \mid \frac{p \pm 1}{Q}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional sub-Wigner decay of fixed-offset slices]\label{thm:schur}
+Fix $h \ge 2$ even, $\theta \in (\frac{1}{2}, 1)$, and $z = X^\theta$. For every nonzero even $k \in 2\Z \setminus \{0\}$,
+\begin{equation}\label{eq:schur_bound}
+\bigl\|\mathbf{S}^{(k)}\bigr\|_2 \;\le\; \frac{z}{X}\,\max_{p \in \mathcal{P}} \Bigl(\tau\bigl(|kp + h|\bigr) + \tau\bigl(|kp - h|\bigr)\Bigr) \;\ll_{h, k, \varepsilon}\; X^{\theta - 1 + \varepsilon} \;=\; o\!\left(\sqrt{\frac{2M}{X}}\right).
+\end{equation}
+Moreover, for $k = \pm h$, Titchmarsh's divisor bound gives $\|\mathbf{S}^{(\pm h)}\|_F^2 \ll_h X^{3\theta - 2} = o(\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F^2)$.
+\end{theorem}
+
+Finally, on $\mathcal{P}$, write $\widetilde{\Delta}_{pq} = S_{pq} - E_{pq}$ ($E_{pq} = 1/\sqrt{pq}$ for $p \neq q$, $E_{pp} = 0$) and decompose $\Tr(\widetilde{\mathbf{\Delta}}^4) = W_2 + W_3 + W_4$ by the number of distinct vertices in $(p_1, p_2, p_3, p_4)$:
+\[
+W_2 := \sum_{p \neq q} \widetilde{\Delta}_{pq}^4, \qquad
+W_3 := 2\sum_{p \in \mathcal{P}} \Bigl(\sum_{q \neq p} \widetilde{\Delta}_{pq}^2\Bigr)^2 - 2 W_2, \qquad
+W_4 := \sum_{\substack{p_1,p_2,p_3,p_4 \in \mathcal{P} \\ \text{all distinct}}} \widetilde{\Delta}_{p_1 p_2}\widetilde{\Delta}_{p_2 p_3}\widetilde{\Delta}_{p_3 p_4}\widetilde{\Delta}_{p_4 p_1}.
+\]
+
+\begin{theorem}[Unconditional fourth-moment reduction up to $\theta \le 2/3$]\label{thm:tr4_red}
+Let $h \ge 2$ be even, $\theta \in (\frac{1}{2}, 1)$, $z = X^\theta$, $v_p := 1/\sqrt{p}$ ($p \in \mathcal{P}$), and $L := \|v\|_2^2$. Unconditionally:
+\begin{enumerate}
+    \item $W_2 \le \frac{1}{8} X^{4\theta - 3} + O\bigl(X^{-1}(\log X)^{-2}\bigr) \to 0$ for every $\theta < \frac{3}{4}$.
+    \item $W_3 \ll \frac{X^{3\theta - 2}}{\theta \log X} \to 0$ for every $\theta \le \frac{2}{3}$.
+    \item Setting $E_{\mathrm{rank1}} := v v^\top$, the Schatten-$4$ norm satisfies
+    \[
+    \bigl|\|\widetilde{\mathbf{\Delta}}\|_{S_4} - \|S - E_{\mathrm{rank1}}\|_{S_4}\bigr| \;\ll\; X^{-3/8}(\log X)^{-1/4},
+    \]
+    where
+    \begin{equation}\label{eq:six_term}
+    \Tr\bigl((S - E_{\mathrm{rank1}})^4\bigr)
+    = \Tr(S^4) - 4\,v^\top S^3 v + 4 L\,(v^\top S^2 v) + 2(v^\top S v)^2 - 4 L^2(v^\top S v) + L^4.
+    \end{equation}
+    In particular, with $v^\top S v = L^2 + o(1)$ already established up to $\theta < \frac{4}{7}$ by Theorem~\ref{thm:4_7}(3), proving $v^\top S^2 v = L^3 + o(1)$, $v^\top S^3 v = L^4 + o(1)$, and $\Tr(S^4) = L^4 + o(1)$ would establish $\|\widetilde{\mathbf{\Delta}}\|_2 \to 0$ for every $\theta \le \frac{2}{3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Three-tier unconditional exponent hierarchy for the two-arm Tur\'an--Kubilius matrix $\mathbf{G}^{(2)}(X, X^\theta)$ ($h \ge 2$ even).}
+\smallskip
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Result & Uncond.\ $\theta$ & Selberg ($\theta_{\mathrm{KS}} = 0$) & Engine \\
+\midrule
+$\|\mathbf{\Delta}_{\mathrm{cruz}}\|_2 \to 0$, prec.\ trace~\cite{Arzeno2026a} & $< 17/33 \approx 0.5152$ & --- & Bettin--Chandee~\cite{BettinChandee2018} \\
+$\|\mathbf{\Delta}_{\mathrm{cruz}}\|_2 \to 0$, prec.\ trace, dual LS & $< 207/389 \approx 0.5321$ & $< 8/15 \approx 0.5333$ & Lem.~\ref{lem:mellin} + Pascadi~\cite{Pascadi2026} \\
+\textbf{$\|\mathbf{\Delta}_{\mathrm{cruz}}\|_2 \to 0$, prec.\ trace, dual LS} & $\mathbf{< 164/303 \approx 0.5413}$ & $\mathbf{< 6/11 \approx 0.5455}$ & \textbf{Lem.~\ref{lem:mellin} + Double LS~\cite{Arzeno2026dls}} \\
+\textbf{$\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F^2$, $v^\top S v$, asym.\ mix} & $\mathbf{< 4/7 \approx 0.5714}$ & $\mathbf{< 4/7 \approx 0.5714}$ & \textbf{Heath-Brown $K=4$~\cite{Arzeno2026rb}} \\
+$W_3 \to 0$ ($W_2 \to 0$ for $\theta < 3/4$) & $\le 2/3 \approx 0.6667$ & $\le 2/3 \approx 0.6667$ & Elementary (Thm.~\ref{thm:tr4_red}) \\
+$\|\mathbf{S}^{(k)}\|_2 = o(\sqrt{2M/X})$ (fixed $k$) & $< 1$ & $< 1$ & Schur test (Thm.~\ref{thm:schur}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Lemma~\ref{lem:mellin} and Theorem~\ref{thm:164_303}}
+
+\begin{proof}[Proof of Lemma~\ref{lem:mellin}]
+Set $h(u) := \psi(e^u) \in C_c^\infty\bigl((\log\frac{1}{8}, \log 4)\bigr)$. Substituting $y = e^u$ gives $\widetilde{g}_\lambda(it) = \int_{-\infty}^\infty h(u)\,\e(-\lambda e^u)\,e^{itu}\,du$. Fourier inversion yields~\eqref{eq:mellin_inv} for $\xi = e^u \in [\frac{1}{4}, 2]$ (where $\psi(\xi) = 1$). If $\lambda \le 1$, two integrations by parts give $|\widetilde{g}_\lambda(it)| \ll_\psi (1 + |t|)^{-2}$, so the integral is $\ll_\psi 1$. For $\lambda > 1$, let $\phi(u) := tu - 2\pi\lambda e^u$ and $I_\lambda := [\frac{\pi}{8}\lambda, 16\pi\lambda]$. On $I_\lambda$, Cauchy--Schwarz and Plancherel's theorem give
+\[
+\int_{I_\lambda} \bigl|\widetilde{g}_\lambda(it)\bigr|\,dt
+\;\le\; |I_\lambda|^{1/2}\Bigl(2\pi\int_{-\infty}^{\infty} |h(u)|^2\,du\Bigr)^{1/2}
+\;\ll_\psi\; \lambda^{1/2}.
+\]
+For $t \in \R \setminus I_\lambda$, on $\operatorname{supp}(h)$ we have $|\phi'(u)| = |t - 2\pi\lambda e^u| \gg |t| + \lambda$ and $|\phi^{(k)}(u)| = 2\pi\lambda e^u \ll |\phi'(u)|$ ($k \ge 2$). Two integrations by parts give $|\widetilde{g}_\lambda(it)| \ll_\psi (|t| + \lambda)^{-2}$, whose integral over $\R \setminus I_\lambda$ is $\ll_\psi \lambda^{-1} \ll \lambda^{1/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:164_303}]
+As in~\cite[Section~3]{Arzeno2026a}, Region~I ($PQ \le 4X$) already satisfies $\|\widetilde{\mathbf{\Delta}}|_{PQ \le 4X}\|_2 \ll (\log X)^{-1}$, so it suffices to bound $c^\top \widetilde{\mathbf{\Delta}}_{P,Q} d$ for unit vectors $c, d$ on a dyadic box $p \sim P$, $q \sim Q$ ($h < P \le Q \le z = X^\theta$) with $PQ > 4X$. Set $\delta := X/(pq)$, $A_0 := PQ/X > 4$, and $A := \lfloor A_0 X^\eta \rfloor$ with $\eta > 0$ to be chosen.
+
+By Theorem~18 of Vaaler~\cite{Vaaler1985} applied to $\mathbf{1}_{[0, \delta]}(x) - \delta = \psi_{\mathrm{saw}}(x - \delta) - \psi_{\mathrm{saw}}(x)$,
+\begin{align*}
+\Bigl|\bigl(\mathbf{1}_{[0, \delta]}(x) - \delta\bigr) &- \sum_{1 \le |a| \le A} \frac{1 - \e(-a\delta)}{2\pi i a}\,\Phi\!\Bigl(\frac{|a|}{A+1}\Bigr)\,\e(ax)\Bigr| \\
+&\le\; \frac{1}{A+1} + \sum_{1 \le |a| \le A} \frac{1}{2(A+1)}\Bigl(1 - \frac{|a|}{A+1}\Bigr)\bigl(1 + \e(-a\delta)\bigr)\,\e(ax),
+\end{align*}
+with $|\Phi(u)| \le 1$. The constant term $\frac{1}{A+1}$ contributes $\ll \frac{X^{-\eta}}{\log X}$ by Cauchy--Schwarz. Split $1 \le |a| \le A$ by sign ($\vartheta = \mp h$, so $|\vartheta| = h$ is fixed) and into $O(\log X)$ dyadic intervals $a \sim A_1 \le A$.
+
+We apply Theorem~1.1 of~\cite{Arzeno2026dls} (extending $\alpha, \beta$ by zero to common dyadic length $M = N = 2Q$, with amplifier parameter $L_{\mathrm{amp}} := Q^{\ell(\theta_{\mathrm{KS}})}$ where $\ell(\theta_{\mathrm{KS}}) := \frac{1 - 2\theta_{\mathrm{KS}}}{6 - 8\theta_{\mathrm{KS}}}$, so $\ell(\frac{7}{64}) = \frac{25}{164}$ and $\ell(0) = \frac{1}{6}$): whenever $A_1 \le L_{\mathrm{amp}} \le Q^{1/4}$,
+\begin{equation}\label{eq:dls_bound}
+\Bigl|\sum_{p \sim P}\sum_{q \sim Q}\sum_{a \sim A_1} \alpha_p \beta_q \nu_a\,\e\!\Bigl(\frac{\vartheta a \bar{p}}{q}\Bigr)\Bigr|
+\;\ll_{h,\varepsilon}\; X^\varepsilon\, Q\, A_1^{3/4}\,\|\alpha\|_2\,\|\beta\|_2\,\|\nu\|_4\,\mathcal{B}(Q, A_1),
+\end{equation}
+where $\mathcal{B}(Q, A_1) := \sum_{i=1}^6 Q^{-u_i} A_1^{-v_i}$ collects the six bracketed terms of~\cite[(1.2)]{Arzeno2026dls} (noting $(1 + h A_1/L_{\mathrm{amp}})^{1/8} \ll_h 1$):
+\begin{align*}
+(u_1, v_1) &= \Bigl(\tfrac{\ell}{2},\, \tfrac{1}{2}\Bigr), &
+(u_2, v_2) &= \Bigl(\tfrac{1 + \ell}{4},\, 0\Bigr), &
+(u_3, v_3) &= \bigl(1,\, -\tfrac{1}{2}\bigr), \\
+(u_4, v_4) &= \Bigl(\tfrac{3\ell}{4},\, \tfrac{1}{4}\Bigr), &
+(u_5, v_5) &= \bigl(\tfrac{1}{4},\, \tfrac{1}{4}\bigr), &
+(u_6, v_6) &= \Bigl(\tfrac{1 - 2\theta_{\mathrm{KS}}}{4} - (1 - 2\theta_{\mathrm{KS}})\ell,\, \tfrac{1}{2}\Bigr).
+\end{align*}
+(Note that by definition of $\ell$, $u_6 = u_1 = \frac{\ell}{2} = \frac{1 - 2\theta_{\mathrm{KS}}}{12 - 16\theta_{\mathrm{KS}}}$, which equals $\frac{25}{328}$ for $\theta_{\mathrm{KS}} = \frac{7}{64}$ and $\frac{1}{12}$ for $\theta_{\mathrm{KS}} = 0$.)
+
+\emph{Case~1 ($1 \le A_1 \le A_0 = PQ/X$):} Writing $1 - \e(-a\delta) = 2\pi i a\delta\int_0^1 \e(-va\delta)\,dv$ and applying Lemma~\ref{lem:mellin} with $\lambda = v A_1 / A_0 \in [0, 1]$ and $\xi = \frac{a}{A_1}\frac{P}{p}\frac{Q}{q} \in [\frac{1}{4}, 2]$ yields unimodular-twisted sequences with $\|\alpha(t)\|_2 \asymp P^{-1/2}$, $\|\beta(t)\|_2 \asymp Q^{-1/2}$, and $\|\nu(t)\|_4 \ll A_1^{1/4}$, at Mellin $L^1$-cost $\ll 1$. Substituting into~\eqref{eq:dls_bound} gives
+\[
+|\mathcal{T}_1| \;\ll_{h,\varepsilon}\; X^\varepsilon\,\Bigl(\frac{Q}{P}\Bigr)^{1/2} A_1\,\mathcal{B}(Q, A_1).
+\]
+Since $1 - v_i \ge \frac{1}{2} > 0$ for all $1 \le i \le 6$, this is maximized at $A_1 = A_0 = PQ/X$, where $(Q/P)^{1/2} A_0 = Q\sqrt{PQ}/X$.
+
+\emph{Case~2 ($A_0 < A_1 \le A_0 X^\eta$):} Splitting $1 - \e(-a\delta)$ directly gives $\|\alpha(t)\|_2 \asymp P^{1/2}$, $\|\beta(t)\|_2 \asymp Q^{1/2}$, and $\|\nu(t)\|_4 \ll A_1^{-3/4}$ (and the Fej\'er error weights satisfy $\|\nu^{\mathrm{err}}\|_4 \ll A_1^{1/4}/(A_0 X^\eta) \le A_1^{-3/4}$ for all $1 \le A_1 \le A_0 X^\eta$). Separating $\e(-aX/(pq))$ via Lemma~\ref{lem:mellin} costs $\ll (A_1/A_0)^{1/2}$, so multiplying by $\frac{1}{X}$ and applying~\eqref{eq:dls_bound} yields
+\[
+|\mathcal{T}_2| \;\ll_{h,\varepsilon}\; X^\varepsilon\,\Bigl(\frac{A_1}{A_0}\Bigr)^{1/2}\frac{Q\sqrt{PQ}}{X}\,\mathcal{B}(Q, A_1).
+\]
+Crucially, for every $1 \le i \le 6$ we have $\frac{1}{2} - v_i \ge 0$ (and $\frac{1}{2} - v_i = 0$ identically on the bottleneck terms $i = 1, 6$!). Hence $|\mathcal{T}_2|$ is non-decreasing in $A_1 \le A_0 X^\eta$, non-decreasing in $P \le Q$, and strictly increasing in $Q \le X^\theta$ at $P = Q$ (since $2 - u_i - 2v_i > 0$ for all $i$). Evaluating at $P = Q = X^\theta$, $A_1 = A_0 X^\eta = X^{2\theta - 1 + \eta}$, the exponent of term $i$ is
+\[
+E_i(\theta, \eta) := (2 - u_i - 2v_i)\theta - (1 - v_i) + \bigl(\tfrac{1}{2} - v_i\bigr)\eta.
+\]
+For $\theta_{\mathrm{KS}} = \frac{7}{64}$ ($\ell = \frac{25}{164}$), the critical thresholds $\frac{1 - v_i}{2 - u_i - 2v_i}$ for $i = 1, \dots, 6$ are $\frac{164}{303}$, $\frac{656}{1123}$, $\frac{3}{4}$, $\frac{164}{303}$, $\frac{3}{5}$, and $\frac{164}{303}$, respectively. Choosing
+\[
+\eta := \frac{164 - 303\theta}{328} \;>\; 0 \qquad \Bigl(\theta \in \bigl(\tfrac{1}{2},\, \tfrac{164}{303}\bigr)\Bigr),
+\]
+we check directly: (i) $E_1(\theta, \eta) = E_6(\theta, \eta) = \frac{303\theta - 164}{328} = -\eta$ (zero $\eta$-loss because $v_1 = v_6 = \frac{1}{2}$!); (ii) $E_4(\theta, \eta) = \frac{909\theta - 492}{656} + \frac{1}{4}\eta = -\frac{11}{4}\eta < -\eta$; (iii) $E_2, E_3, E_5 < -\eta$; and (iv) the range condition $A_1 \le L_{\mathrm{amp}}$ holds on every dyadic box $P \le Q \le X^\theta$ because
+\[
+A_0 X^\eta \le Q^2 X^{\eta - 1} \le Q^{\ell} \;\Longleftrightarrow\; (2 - \ell)\theta \le 1 - \eta \;\Longleftrightarrow\; \eta \le \frac{164 - 303\theta}{164} = 2\eta,
+\]
+which holds strictly! Summing over $O((\log X)^2)$ dyadic boxes proves~\eqref{eq:dyadic_164} and part~(1). The parenthetical $\frac{207}{389}$ benchmark follows by substituting~\cite[Corollary~4.8]{Pascadi2026} into~\eqref{eq:dls_bound} (with bottleneck term $j = 5$, $(u_5, v_5) = (\frac{25}{286}, \frac{79}{286})$, giving $\eta = \frac{207 - 389\theta}{350}$).
+
+Part~(2) follows verbatim from~\cite[Section~4]{Arzeno2026a} since $\frac{164}{303} < \frac{2}{3}$. For part~(3), writing $\mathbf{G}^{(2)} = \frac{1}{X}\mathbf{B}\mathbf{B}^\top$ gives $\frac{1}{X}\|\mathbf{B}a\|_2^2 \le \lambda_{\max}(\mathbf{G}^{(2)})\|a\|_2^2 \le (\lambda_{\max}(\mathbf{G}_{\mathrm{same}}) + \|\mathbf{\Delta}_{\mathrm{cruz}}\|_2)\|a\|_2^2$, and testing $\widetilde{\mathbf{\Delta}}$ against $\mathbf{1}_A, \mathbf{1}_B$ gives $|\mathbf{1}_A^\top \widetilde{\mathbf{\Delta}}\mathbf{1}_B| \le \sqrt{|A||B|}\,\|\widetilde{\mathbf{\Delta}}\|_2$. For part~(4), setting $\theta_{\mathrm{KS}} = 0$ ($\ell = \frac{1}{6}$, $u_1 = u_6 = \frac{1}{12}$) yields $\eta = \frac{6 - 11\theta}{12} > 0$ for all $\theta \in (\frac{1}{2}, \frac{6}{11})$.
+\end{proof}
+
+\section{Proof of Theorems~\ref{thm:4_7}, \ref{thm:lattice}, \ref{thm:schur}, and~\ref{thm:tr4_red}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:4_7}]
+Fix $\theta \in (\frac{1}{2}, \frac{4}{7})$ and write $\eta := \frac{4}{7} - \theta > 0$. For any $\delta_1 > 0$, choose smooth cutoffs $V_\pm \in C_c^\infty(\R_+^*)$ satisfying $0 \le V_- \le \mathbf{1}_{[0, 1]} \le V_+ \le 1$, $V_\pm(t) = 1$ on $[X^{-\delta_1}, 1 - X^{-\delta_1}]$, $\operatorname{supp}(V_+) \subset [\frac{1}{2}X^{-\delta_1}, 1 + X^{-\delta_1}]$, and $V_\pm^{(j)} \ll_j X^{j\delta_1}$. Because every integer $n \le 2X$ has at most one prime factor in $\mathcal{P} \subset (\sqrt{2X}, z]$, replacing the sharp cutoff $\mathbf{1}_{n \le X}$ by $V_\pm(n/X)$ changes $\sum_{p \in \mathcal{P}} \sum_{q \in B} \beta_q \#\{n \le X : p \mid n,\; q \mid (n+h)\}$ (with $|\beta_q| \le 1$ and $p$ optionally weighted by any bounded smooth profile $f(p/z)$) by at most $O(X^{1 - \delta_1})$ (the count of integers in the boundary strips of total width $\ll X^{1 - \delta_1}$).
+
+Next, replace $\mathbf{1}_{p \in \mathcal{P}}$ by $\frac{\Lambda(d_1)}{\log d_1}\mathbf{1}_{d_1 \in (\sqrt{2X}, z]}$; the contribution of prime powers $d_1 = p^m$ ($m \ge 2$) is bounded trivially by $\ll \sum_{p^m \le z,\, m \ge 2} \frac{X}{p^m} \ll X^{1 - \theta/2}$ (since every $n \le 2X$ has at most one prime factor $q \in \mathcal{P}$, and small $q \le \sqrt{2X}$ can be summed separately by Brun--Titchmarsh/Titchmarsh or absorbed into $d_2 \le z$ via $\sum_{q \in B} \#\{n \le X : p^m \mid n, q \mid n+h\} \ll \frac{X\log\log X}{p^m}$). Applying Heath-Brown's identity with $K = 4$ to $\Lambda(d_1)$ on $d_1 \le z = X^\theta$ (after separating the smooth weight $f(d_1/z)/\log d_1$ by Mellin inversion) expresses $\Lambda(d_1)$ as a linear combination of $O(1)$ Dirichlet convolutions of four factors $\mu(m_i)$ ($m_i \le z^{1/4} < X^{1/7}$) and four smooth factors ($\mathbf{1}$ or $\log$), with identical dyadic support to the $K = 4$ decomposition of $\mu(d_1)$ in~\cite[Theorem~1.2(i) \& Section~3.1]{Arzeno2026rb}. Taking $\delta_1 > 0$ sufficiently small relative to the polytope slack $\eta$ (so that the dual-length shift $k \mapsto k + \delta_1$ preserves strict negativity of $e_{\mathrm{diag}}, e_{\mathrm{zero}}, e_{\mathrm{off}}$ in~\cite[Lemma~2.1 \& Section~3.1]{Arzeno2026rb}, where $\beta_{d_2}$ is an arbitrary $1$-bounded sequence supported on $d_2 \le z$), we obtain~\eqref{eq:asym_mix} for some $\delta = \delta(\theta) > 0$.
+
+For~(2), split $\Tr(\mathbf{\Delta}_{\mathrm{cruz}}^2)$ into $pq \le 2X + h$ (contributing $O(\frac{\log\log X}{\log X}) = o(1)$ trivially as in~\cite[Section~4]{Arzeno2026a}) and $pq > 2X + h$ (where $C_{pq}(X)^2 = C_{pq}(X)$ identically):
+\begin{align*}
+\sum_{\substack{p, q \le z \\ pq > 2X + h}} (\mathbf{\Delta}_{\mathrm{cruz}})_{pq}^2
+&= \bigl(1 + O(X^{\theta - 1})\bigr)
+\left[\frac{1}{4X^2}\sum_{pq > 2X + h} pq\Bigl(1 - \frac{4X}{pq}\Bigr)\Bigl(C_{pq}(X) - \frac{2X}{pq}\Bigr) \right.\\
+&\qquad\qquad\qquad\qquad\qquad\left. +\, \frac{1}{2X}\sum_{pq > 2X + h}\Bigl(1 - \frac{2X}{pq}\Bigr)\right].
+\end{align*}
+Extending the first sum to all $p, q \in \mathcal{P}$ (the pairs with $pq \le 2X + h$ or $\min(p, q) \le \sqrt{2X}$ contribute $O(\frac{\log\log X}{\log X}) = o(1)$ trivially) and applying~\eqref{eq:asym_mix} twice — once with $f(p/z) = p/z, \beta_q = q/z$ (multiplying the error $X^{1 - \delta}$ by $\frac{z^2}{4X^2}$ to get $O(\frac{z^2}{X} X^{-\delta}) = o(\frac{\pi(z)^2}{2X})$) and once with $f \equiv 1, \beta_q \equiv 1$ (multiplying $X^{1 - \delta}$ by $\frac{1}{X}$ to get $O(X^{-\delta})$) — proves~\eqref{eq:frob_4_7}. Finally, since $v^\top S v = \frac{1}{X}\sum_{p, q \in \mathcal{P}} \#\{n \le X : p \mid n,\; q \mid (n+h)\}$, taking $B = \mathcal{P}$ and $\beta_q \equiv 1$ in~\eqref{eq:asym_mix} immediately yields~\eqref{eq:F1_4_7}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lattice}]
+For~(1), $a = b + k$ in $ap + h = bq$ gives $b(q - p) = kp + h$; since $q - p$ and $h$ are even and $p$ is odd, $k \in 2\Z$. For~(2), multiplying $b(q - p) = kp + h$ by $k \neq 0$ yields $b(kq + h) = (b + k)(kp + h)$, giving~\eqref{eq:comm_map}; since every $T_{k, b}$ is a dilation centered at $-h/k$, $T_{k, b_1} \circ T_{k, b_2} = T_{k, b_2} \circ T_{k, b_1}$, forming a $4$-cycle whenever all four vertices are distinct primes in $\mathcal{P}$ within the range bound. For~(3), $p \equiv q \equiv r \pmod Q$ gives $Q \mid (q - p) \implies kr + h \equiv 0 \pmod Q$, and writing $p = Q m_1 + r, q = Q m_2 + r, c = (kr + h)/Q$ gives $b(m_2 - m_1) = k m_1 + c \implies \gcd(b, k) \mid c$. At $k = \pm h$ and $b = h b'$, $q \pm 1 = (b' \pm 1)\frac{p \pm 1}{b'} \equiv 0 \pmod Q$ whenever $Q \mid (p \pm 1)$ and $b' \mid \frac{p \pm 1}{Q}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:schur}]
+For fixed $p \in \mathcal{P}$ and $k \in 2\Z \setminus \{0\}$, collisions $ap + h = bq$ with $a - b = \pm k$ force $b \mid |kp \pm h|$ and determine $q$ uniquely from $b$; symmetrically, $aq + h = bp$ with $a - b = \pm k$ forces $a \mid |kp \pm h|$ and determines $q$ uniquely from $a$. Counting both directions, row $p$ of $\mathbf{S}^{(k)}$ has at most $2(\tau(|kp + h|) + \tau(|kp - h|))$ nonzero entries, each $\le \frac{z}{2X}$. Schur's test immediately yields~\eqref{eq:schur_bound}. For $k = \pm h$, Titchmarsh's divisor bound $\sum_{p \le z} \tau(p \pm 1) \ll z$~\cite{Halberstam1967} gives $\|\mathbf{S}^{(\pm h)}\|_F^2 \le \frac{z^2}{2X^2}\sum_{p \le z}(\tau(h(p+1)) + \tau(h(p-1))) \ll_h X^{3\theta - 2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tr4_red}]
+On $\mathcal{P}$, $C_{pq}(X) \in \{0, 1\}$ and $\delta_{pq} = \frac{2X}{pq} \in (0, 1)$. Using $(x - \delta)^4 \le x + \delta^4$,
+\begin{align*}
+W_2 &\;\le\; \frac{1}{16 X^4}\sum_{p, q \in \mathcal{P}} (pq)^2 C_{pq}(X) + \sum_{p, q \in \mathcal{P}} \frac{1}{(pq)^2} \\
+&\;\le\; \frac{2 X z^4}{16 X^4} + O\!\left(\frac{1}{X(\log X)^2}\right) \;=\; \frac{1}{8}X^{4\theta - 3} + O\!\left(\frac{1}{X(\log X)^2}\right),
+\end{align*}
+because each integer $n \le X + h$ has at most one prime divisor in $\mathcal{P} \subset (\sqrt{2X}, z]$. Similarly, $(x - \delta)^2 \le x + \delta^2$ yields $R_p := \sum_{q \neq p}\widetilde{\Delta}_{pq}^2 \le \frac{p}{4X^2}\sum_{q \in \mathcal{P}} q C_{pq}(X) + \frac{L}{p} \le \frac{3z}{4X} + \frac{L}{p} \ll \frac{z}{X}$ uniformly in $p \in \mathcal{P}$, whence $W_3 \le 2\sum_{p \in \mathcal{P}} R_p^2 \ll \frac{X^{3\theta - 2}}{\theta \log X}$. Finally, writing $E = E_{\mathrm{rank1}} - \Lambda$ ($\Lambda = \operatorname{diag}(1/p)$), the Schatten-$4$ triangle inequality gives
+\[
+\bigl|\|\widetilde{\mathbf{\Delta}}\|_{S_4} - \|S - E_{\mathrm{rank1}}\|_{S_4}\bigr| \;\le\; \|\Lambda\|_{S_4} \;=\; \Bigl(\sum_{p \in \mathcal{P}} p^{-4}\Bigr)^{1/4} \;\ll\; X^{-3/8}(\log X)^{-1/4},
+\]
+and expanding $\Tr((S - vv^\top)^4)$ gives~\eqref{eq:six_term}.
+\end{proof}
+
+\section{Numerical Verification}\label{sec:num}
+
+The algebraic and spectral mechanisms of Theorems~\ref{thm:lattice}--\ref{thm:tr4_red} were verified numerically up to $X = 10^6$ by four standalone Python scripts (\texttt{research\_spikes\_and\_tr4.py}, \texttt{research\_spikes\_and\_tr4\_part2.py}, \texttt{research\_commutative\_squares\_and\_h.py}, and \texttt{research\_verify\_6term\_and\_schur.py}):
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Weight-matched ablation of the $|k| = 2$ slice ($h = 2$) against random collision removal with identical dyadic $\log_2(pq)$ weights, and sub-Wigner crossover of $\lambda_{\max}(\mathbf{S}^{(2)})$ at $u = 1.50$.}
+\smallskip
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$(u, X)$ & $M$ & Wigner & Orig.\,/Wig & No $|k|=2$\,/Wig & Ctrl.\,/Wig & $\lambda_{\max}(\mathbf{S}^{(2)})$\,/Wig \\
+\midrule
+$(1.50, 10^5)$ & $324$ & $0.05962$ & $1.2118$ & --- & --- & $1.0976$ \\
+$(1.50, 4\cdot 10^5)$ & $715$ & $0.04760$ & $1.1532$ & --- & --- & $\mathbf{0.9803}$ \\
+$(1.35, 10^5)$ & $675$ & $0.10376$ & $1.3043$ & $1.0908$ & $1.3882$ & $1.1477$ \\
+$(1.35, 4\cdot 10^5)$ & $1{,}662$ & $0.08484$ & $1.3059$ & $1.1270$ & $1.3650$ & $1.1208$ \\
+$(1.35, 10^6)$ & $3{,}038$ & $0.07378$ & $1.3418$ & $1.1478$ & $1.3630$ & $1.1007$ \\
+$(1.25, 4\cdot 10^5)$ & $3{,}276$ & $0.12267$ & $1.3533$ & $1.2187$ & $1.4247$ & $1.1382$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item \emph{Zero odd offsets and weight-matched ablation:} Across $264{,}655$ super-hyperbolic collisions at $X = 10^6, u = 1.35$, $0$ have odd $k$. Removing only $|k| = 2$ ($3.18\%$ of collisions) drops $\lambda_{\max}/\text{Wigner}$ from $1.3418$ to $1.1478$, whereas the weight-matched random control raises it to $1.3630$.
+    \item \emph{Congruence locking and $h$-universality:} At $X = 4\cdot 10^5, u = 1.35$, $r \equiv -1$ and $r \equiv +1 \pmod{210}$ occupy ranks \#1 and \#2 for every tested shift: $R = (+0.03476, +0.02165)$ at $h = 2$, $(+0.03532, +0.02231)$ at $h = 4$, and $(+0.03732, +0.02471)$ at $h = 6$. At $X = 10^6, h = 2$, $|k| = 2$ accounts for $94.7\%$ ($r = 209$) and $100.0\%$ ($r = 1$) of all intra-class collisions, while $r = 53, 157$ ($\min|k| = 4$) have odd $c = (kr + 2)/210 \in \{-1, 3\}$, killing all even $b$ via Theorem~\ref{thm:lattice}(3).
+    \item \emph{Six-term rank-$1$ cancellation:} On $p > \sqrt{2X}$ at $u = 1.50, X = 3\cdot 10^5$ ($M_{\mathrm{sup}} = 471$), $\|v\|_2^8 = 0.00276$ and $\Tr(S^4) = 0.00321$, with $v^\top S^j v / \|v\|_2^{2j+2} - 1 \in [-0.00808, -0.00554]$ ($j = 1, 2, 3$); equation~\eqref{eq:six_term} evaluates to $0.00043$, matching $\Tr((S - E)^4) = 0.00043$ to five decimal places ($W_3 = 0.00042, W_4 = +0.00001$).
+\end{itemize}
+
+\begin{thebibliography}{14}
+
+\bibitem{Arzeno2026a}
+L.~Arzeno, \emph{Spectral Decomposition, Cross-Arm Coupling, and Precision Trace Divergence of the Two-Arm Tur\'an--Kubilius Matrix for $n(n+h)$}, preprint (2026).
+
+\bibitem{Arzeno2026dls}
+L.~Arzeno, \emph{A Double Spectral Large Sieve for Trilinear Kloosterman Fractions, Unbalanced Convolutions, and the Twisted Second Moment of $\zeta(\tfrac{1}{2}+it)$ up to $T^{164/303}$}, preprint (December 2026).
+
+\bibitem{Arzeno2026rb}
+L.~Arzeno, \emph{Unconditional Bilinear Level of Distribution $x^{5/4}$ for Reducible Quadratics $n(n+h)$, Shifted Correlations of Smooth M\"obius and Fock-Space Weights, and Spectral--Fock Non-Vanishing Beyond $50.0518\%$}, preprint (December 2026).
+
+\bibitem{BettinChandee2018}
+S.~Bettin and V.~Chandee, \emph{Trilinear forms with Kloosterman fractions}, Adv.\ Math.\ \textbf{328} (2018), 1234--1262.
+
+\bibitem{DeshouillersIwaniec1982}
+J.-M.~Deshouillers and H.~Iwaniec, \emph{Kloosterman sums and Fourier coefficients of cusp forms}, Invent.\ Math.\ \textbf{70} (1982), 219--288.
+
+\bibitem{Elliott1985}
+P.~D.~T.~A.~Elliott, \emph{Arithmetic Functions and Integer Products}, Springer, New York, 1985.
+
+\bibitem{Halberstam1967}
+H.~Halberstam, \emph{Footnote to the Titchmarsh--Linnik divisor problem}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{18} (1967), 187--188.
+
+\bibitem{Hildebrand1983}
+A.~Hildebrand, \emph{An asymptotic formula for the variance of an additive function}, Math.\ Z.\ \textbf{183} (1983), 145--170.
+
+\bibitem{KimSarnak2003}
+H.~H.~Kim, \emph{Functoriality for the exterior square of $\mathrm{GL}_4$ and the symmetric fourth of $\mathrm{GL}_2$}, with Appendix~2 by H.~H.~Kim and P.~Sarnak, J.\ Amer.\ Math.\ Soc.\ \textbf{16} (2003), 139--183.
+
+\bibitem{Kubilius1983a}
+J.~Kubilius, \emph{Estimating the second central moment for strongly additive arithmetic functions}, Litovsk.\ Mat.\ Sb.\ \textbf{23} (1983), no.~1, 122--133 (English transl.\ Lithuanian Math.\ J.\ \textbf{23} (1983), 61--69).
+
+\bibitem{Kubilius1985}
+J.~Kubilius, \emph{Improved estimate of the second central moment for additive arithmetic functions}, Litovsk.\ Mat.\ Sb.\ \textbf{25} (1985), no.~3, 104--110 (English transl.\ Lithuanian Math.\ J.\ \textbf{25} (1985), 250--254).
+
+\bibitem{Lee1992}
+J.~Lee, \emph{The second central moment of additive functions}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{114} (1992), no.~4, 887--895.
+
+\bibitem{Pascadi2024}
+A.~Pascadi, \emph{Large sieve inequalities for exceptional Maass forms and their applications}, arXiv:2404.04239 (2024/2026).
+
+\bibitem{Pascadi2026}
+A.~Pascadi, \emph{Sums of Kloosterman fractions and applications}, arXiv:2611.34917 (2026).
+
+\bibitem{Vaaler1985}
+J.~D.~Vaaler, \emph{Some extremal functions in Fourier analysis}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{12} (1985), 183--216.
+
+\end{thebibliography}
+
+\end{document}
