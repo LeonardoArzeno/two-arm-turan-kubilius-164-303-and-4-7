@@ -226,7 +226,7 @@ By Theorem~18 of Vaaler~\cite{Vaaler1985} applied to $\mathbf{1}_{[0, \delta]}(x
 \end{align*}
 with $|\Phi(u)| \le 1$. The constant term $\frac{1}{A+1}$ contributes $\ll \frac{X^{-\eta}}{\log X}$ by Cauchy--Schwarz. Split $1 \le |a| \le A$ by sign ($\vartheta = \mp h$, so $|\vartheta| = h$ is fixed) and into $O(\log X)$ dyadic intervals $a \sim A_1 \le A$.
 
-We apply Theorem~1.1 of~\cite{Arzeno2026dls} (extending $\alpha, \beta$ by zero to common dyadic length $M = N = 2Q$, with amplifier parameter $L_{\mathrm{amp}} := Q^{\ell(\theta_{\mathrm{KS}})}$ where $\ell(\theta_{\mathrm{KS}}) := \frac{1 - 2\theta_{\mathrm{KS}}}{6 - 8\theta_{\mathrm{KS}}}$, so $\ell(\frac{7}{64}) = \frac{25}{164}$ and $\ell(0) = \frac{1}{6}$): whenever $A_1 \le L_{\mathrm{amp}} \le Q^{1/4}$,
+We apply the double spectral large sieve of~\cite[eq.~(3.1) and Section~4.1]{Arzeno2026dls} with $M = Q$, $N = P \le Q$ (swapping $(p, q)$ by additive reciprocity if needed) and amplifier parameter $L_{\mathrm{amp}} := Q^{\ell(\theta_{\mathrm{KS}})}$, where $\ell(\theta_{\mathrm{KS}}) := \frac{1 - 2\theta_{\mathrm{KS}}}{6 - 8\theta_{\mathrm{KS}}}$ (so $\ell(\frac{7}{64}) = \frac{25}{164}$ and $\ell(0) = \frac{1}{6}$). Note that: (a)~$L_{\mathrm{amp}} \le P^{1/4}$ holds strictly across every dyadic box $P \ge X^{1 - \theta}$ since $\ell(\theta_{\mathrm{KS}})\theta < \frac{1 - \theta}{4}$ throughout $\theta < \frac{164}{303}$ unconditionally ($\frac{25}{303} < \frac{139}{1212}$) and throughout $\theta < \frac{6}{11}$ under Selberg ($\frac{1}{11} < \frac{5}{44}$); and (b)~retaining the true outer factor $\sqrt{MN}$ in~\cite[(3.1)]{Arzeno2026dls} prior to weakening $\sqrt{N/M} \le 1$, every one of the six terms in the resulting bound is non-decreasing in $N \le M = Q$ (analogously to~\cite[Proof of Corollary~4.8]{Pascadi2026}). Replacing $N = P$ monotonically by $Q$ therefore yields, whenever $A_1 \le L_{\mathrm{amp}} \le P^{1/4}$,
 \begin{equation}\label{eq:dls_bound}
 \Bigl|\sum_{p \sim P}\sum_{q \sim Q}\sum_{a \sim A_1} \alpha_p \beta_q \nu_a\,\e\!\Bigl(\frac{\vartheta a \bar{p}}{q}\Bigr)\Bigr|
 \;\ll_{h,\varepsilon}\; X^\varepsilon\, Q\, A_1^{3/4}\,\|\alpha\|_2\,\|\beta\|_2\,\|\nu\|_4\,\mathcal{B}(Q, A_1),
@@ -260,7 +260,7 @@ For $\theta_{\mathrm{KS}} = \frac{7}{64}$ ($\ell = \frac{25}{164}$), the critica
 \[
 \eta := \frac{164 - 303\theta}{328} \;>\; 0 \qquad \Bigl(\theta \in \bigl(\tfrac{1}{2},\, \tfrac{164}{303}\bigr)\Bigr),
 \]
-we check directly: (i) $E_1(\theta, \eta) = E_6(\theta, \eta) = \frac{303\theta - 164}{328} = -\eta$ (zero $\eta$-loss because $v_1 = v_6 = \frac{1}{2}$!); (ii) $E_4(\theta, \eta) = \frac{909\theta - 492}{656} + \frac{1}{4}\eta = -\frac{11}{4}\eta < -\eta$; (iii) $E_2, E_3, E_5 < -\eta$; and (iv) the range condition $A_1 \le L_{\mathrm{amp}}$ holds on every dyadic box $P \le Q \le X^\theta$ because
+we check directly: (i) $E_1(\theta, \eta) = E_6(\theta, \eta) = \frac{303\theta - 164}{328} = -\eta$ (zero $\eta$-loss because $v_1 = v_6 = \frac{1}{2}$!); (ii) $E_4(\theta, \eta) = \frac{909\theta - 492}{656} + \frac{1}{4}\eta = -\frac{5}{4}\eta < -\eta$; (iii) $E_2, E_3, E_5 < -\eta$; and (iv) the range condition $A_1 \le L_{\mathrm{amp}}$ holds on every dyadic box $P \le Q \le X^\theta$ because
 \[
 A_0 X^\eta \le Q^2 X^{\eta - 1} \le Q^{\ell} \;\Longleftrightarrow\; (2 - \ell)\theta \le 1 - \eta \;\Longleftrightarrow\; \eta \le \frac{164 - 303\theta}{164} = 2\eta,
 \]
@@ -314,7 +314,7 @@ The algebraic and spectral mechanisms of Theorems~\ref{thm:lattice}--\ref{thm:tr
 \begin{table}[ht]
 \centering
 \small
-\caption{Weight-matched ablation of the $|k| = 2$ slice ($h = 2$) against random collision removal with identical dyadic $\log_2(pq)$ weights, and sub-Wigner crossover of $\lambda_{\max}(\mathbf{S}^{(2)})$ at $u = 1.50$.}
+\caption{Weight-matched ablation of the $|k| = 2$ slice ($h = 2$) against random collision removal with identical dyadic $\log_2(pq)$ weights (each ablated ratio normalized by its own recalculated Wigner edge $2\|\mathbf{\Delta}\|_F/\sqrt{M}$ to remove trivial Frobenius-shrinkage bias), and sub-Wigner crossover of $\lambda_{\max}(\mathbf{S}^{(2)})$ at $u = 1.50$.}
 \smallskip
 \begin{tabular}{@{}ccccccc@{}}
 \toprule
@@ -331,18 +331,18 @@ $(1.25, 4\cdot 10^5)$ & $3{,}276$ & $0.12267$ & $1.3533$ & $1.2187$ & $1.4247$ &
 \end{table}
 
 \begin{itemize}
-    \item \emph{Zero odd offsets and weight-matched ablation:} Across $264{,}655$ super-hyperbolic collisions at $X = 10^6, u = 1.35$, $0$ have odd $k$. Removing only $|k| = 2$ ($3.18\%$ of collisions) drops $\lambda_{\max}/\text{Wigner}$ from $1.3418$ to $1.1478$, whereas the weight-matched random control raises it to $1.3630$.
-    \item \emph{Congruence locking and $h$-universality:} At $X = 4\cdot 10^5, u = 1.35$, $r \equiv -1$ and $r \equiv +1 \pmod{210}$ occupy ranks \#1 and \#2 for every tested shift: $R = (+0.03476, +0.02165)$ at $h = 2$, $(+0.03532, +0.02231)$ at $h = 4$, and $(+0.03732, +0.02471)$ at $h = 6$. At $X = 10^6, h = 2$, $|k| = 2$ accounts for $94.7\%$ ($r = 209$) and $100.0\%$ ($r = 1$) of all intra-class collisions, while $r = 53, 157$ ($\min|k| = 4$) have odd $c = (kr + 2)/210 \in \{-1, 3\}$, killing all even $b$ via Theorem~\ref{thm:lattice}(3).
+    \item \emph{Zero odd offsets and weight-matched ablation:} Across $264{,}655$ super-hyperbolic collisions (pairs $3 \le p, q \le z$ with $pq > 2X$) at $X = 10^6, u = 1.35$, $0$ have odd $k$. Removing only $|k| = 2$ ($3.18\%$ of collisions) drops $\lambda_{\max}/\text{Wigner}$ (normalized by each matrix's recalculated Wigner edge) from $1.3418$ to $1.1478$, whereas the weight-matched random control raises it to $1.3630$.
+    \item \emph{Congruence locking and $h$-universality:} At $X = 4\cdot 10^5, u = 1.35$, $r \equiv -1$ and $r \equiv +1 \pmod{210}$ occupy ranks \#1 and \#2 for every tested shift: $R = (+0.03476, +0.02165)$ at $h = 2$, $(+0.03532, +0.02231)$ at $h = 4$, and $(+0.03732, +0.02471)$ at $h = 6$. At $X = 10^6, h = 2$, $|k| = 2$ accounts for $94.7\%$ ($r = 209$) and $100.0\%$ ($r = 1$) of the positive intra-class Rayleigh weight on $p, q > 2\sqrt{X}$, while $r = 53, 157$ ($\min|k| = 4$) have odd $c = (kr + 2)/210 \in \{-1, 3\}$, killing all even $b$ via Theorem~\ref{thm:lattice}(3).
     \item \emph{Six-term rank-$1$ cancellation:} On $p > \sqrt{2X}$ at $u = 1.50, X = 3\cdot 10^5$ ($M_{\mathrm{sup}} = 471$), $\|v\|_2^8 = 0.00276$ and $\Tr(S^4) = 0.00321$, with $v^\top S^j v / \|v\|_2^{2j+2} - 1 \in [-0.00808, -0.00554]$ ($j = 1, 2, 3$); equation~\eqref{eq:six_term} evaluates to $0.00043$, matching $\Tr((S - E)^4) = 0.00043$ to five decimal places ($W_3 = 0.00042, W_4 = +0.00001$).
 \end{itemize}
 
 \begin{thebibliography}{14}
 
 \bibitem{Arzeno2026a}
-L.~Arzeno, \emph{Spectral Decomposition, Cross-Arm Coupling, and Precision Trace Divergence of the Two-Arm Tur\'an--Kubilius Matrix for $n(n+h)$}, preprint (2026).
+L.~Arzeno, \emph{Spectral Decomposition, Cross-Arm Coupling, and Precision Trace Divergence of the Two-Arm Tur\'an--Kubilius Matrix for $n(n+h)$}, Zenodo preprint, \texttt{doi:10.5281/zenodo.25643569} (December 2026).
 
 \bibitem{Arzeno2026dls}
-L.~Arzeno, \emph{A Double Spectral Large Sieve for Trilinear Kloosterman Fractions, Unbalanced Convolutions, and the Twisted Second Moment of $\zeta(\tfrac{1}{2}+it)$ up to $T^{164/303}$}, preprint (December 2026).
+L.~Arzeno, \emph{A Double Spectral Large Sieve for Trilinear Kloosterman Fractions, Unbalanced Convolutions, and the Twisted Second Moment of $\zeta(\tfrac{1}{2}+it)$ up to $T^{164/303}$}, Zenodo preprint, \texttt{doi:10.5281/zenodo.25537215} (December 2026).
 
 \bibitem{Arzeno2026rb}
 L.~Arzeno, \emph{Unconditional Bilinear Level of Distribution $x^{5/4}$ for Reducible Quadratics $n(n+h)$, Shifted Correlations of Smooth M\"obius and Fock-Space Weights, and Spectral--Fock Non-Vanishing Beyond $50.0518\%$}, preprint (December 2026).
@@ -375,7 +375,7 @@ J.~Kubilius, \emph{Improved estimate of the second central moment for additive a
 J.~Lee, \emph{The second central moment of additive functions}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{114} (1992), no.~4, 887--895.
 
 \bibitem{Pascadi2024}
-A.~Pascadi, \emph{Large sieve inequalities for exceptional Maass forms and their applications}, arXiv:2404.04239 (2024/2026).
+A.~Pascadi, \emph{Large sieve inequalities for exceptional Maass forms and the greatest prime factor of $n^2 + 1$}, Forum Math.\ Pi \textbf{14} (2026), e8 (arXiv:2404.04239).
 
 \bibitem{Pascadi2026}
 A.~Pascadi, \emph{Sums of Kloosterman fractions and applications}, arXiv:2611.34917 (2026).
